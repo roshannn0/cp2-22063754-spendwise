@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Spendwise",
+    "slug": "spendwise-predictive-budgeting",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "spendwise",
+    "icon": "./assets/spendwise-logo.png",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.sunway.spendwise" },
+    "android": { "package": "com.sunway.spendwise" },
+    "plugins": ["expo-router", ["expo-splash-screen", { "image": "./assets/spendwise-logo.png", "resizeMode": "contain", "backgroundColor": "#1B1B39" }], ["expo-notifications", { "icon": "./assets/spendwise-notification-icon.png", "color": "#3965FA", "defaultChannel": "budget-attention" }]],
+    "experiments": { "typedRoutes": true }
+  }
+}

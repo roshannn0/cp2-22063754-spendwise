@@ -1,0 +1,37 @@
+{
+  "name": "predictive-budgeting-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "npx --no-install expo start",
+    "start:lan": "npx --no-install expo start --lan --clear",
+    "start:tunnel": "npx --no-install expo start --tunnel --clear",
+    "android": "npx --no-install expo start --android",
+    "ios": "npx --no-install expo start --ios",
+    "lint": "npx --no-install expo lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-picker/picker": "2.11.4",
+    "expo": "^58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-device": "~58.0.5",
+    "expo-linking": "~58.0.17",
+    "expo-notifications": "~58.1.10",
+    "expo-router": "~58.0.33",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@expo/ngrok": "4.1.3",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,33 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-budget_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-budget_password}
+      POSTGRES_DB: ${POSTGRES_DB:-budget_app}
+    ports:
+      - "${SPENDWISE_POSTGRES_BIND:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-budget_user} -d $${POSTGRES_DB:-budget_app}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    ports:
+      - "${SPENDWISE_BACKEND_BIND:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-budget_user}:${POSTGRES_PASSWORD:-budget_password}@postgres-db:5432/${POSTGRES_DB:-budget_app}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+volumes:
+  pgdata:
+
